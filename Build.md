@@ -1,1 +1,4 @@
-# Build
+## Requirements
+* OpenCL
+** test
+* clFFT
