@@ -3,6 +3,7 @@
 * OpenCL SDK
   * [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/)
 * [clFFT](https://github.com/clMathLibraries/clFFT)
+* [Boost](http://www.boost.org/)
 * [clWrapper](https://github.com/ADyson/clWrapper)
 
 ## OpenCL SDK
@@ -26,3 +27,15 @@ Navigate into this folder and run
 `>cmake .. -G "Visual Studio 12 Win64"`
 
 where you can replace `"Visual Studio 12 Win64"` with whichever compiler you intend to use. CMake will then run and produce `clFFT.sln` you can then open and compile.
+
+## Boost
+
+Download and unpack [Boost](http://www.boost.org/) and navigate to the directory in the command prompt. First run
+
+`bootstrap`
+
+then run
+
+`b2 --toolset=msvc-12.0 address-model=64 --build-type=complete stage --stagedir=lib\x64 -j 8`
+
+where the `--stagedir` is the destination directory of the output libraries and the number after `-j` sets the number of threads to use. Again the compiler and address model can be changes to suit your needs.
